@@ -48,7 +48,8 @@ div[data-testid="progress-bar"] {
 }
 
 /* Hide spicetify update button */
-#global-nav-bar .main-globalNav-historyButtons button[aria-label="Update Spicetify"] {
+#global-nav-bar .main-globalNav-historyButtons button[aria-label="Update Spicetify"],
+div.main-globalNav-historyButtonsWrapper div.spicetify-topbar-button {
     display: none;
 }
 
@@ -127,19 +128,24 @@ img.view-homeShortcutsGrid-equaliserImage {
 }
 
 /* Colors for additional control elements (lyrics, queue)  */
-div.main-nowPlayingBar-extraControls button.e-10860-legacy-button-tertiary[aria-pressed="true"] {
+div.main-nowPlayingBar-extraControls button.e-10860-legacy-button-tertiary[aria-pressed="true"],
+aside[data-testid="now-playing-bar"] button.e-101040-legacy-button-tertiary[aria-pressed="true"] {
     color: var(--accent);
 }
 
 /* Dot after additional controls */
-div.main-nowPlayingBar-extraControls button.e-10860-legacy-button-tertiary[aria-pressed="true"]::after {
+div.main-nowPlayingBar-extraControls button.e-10860-legacy-button-tertiary[aria-pressed="true"]::after,
+aside[data-testid="now-playing-bar"] button.e-101040-legacy-button-tertiary[aria-pressed="true"]::after {
     background-color: var(--accent);
 }
 
 /* Focus, active and hover colors for control buttons */
 div.main-nowPlayingBar-extraControls button.e-10860-legacy-button-tertiary:hover,
 div.main-nowPlayingBar-extraControls button.e-10860-legacy-button-tertiary:focus,
-div.main-nowPlayingBar-extraControls button.e-10860-legacy-button-tertiary:active:focus {
+div.main-nowPlayingBar-extraControls button.e-10860-legacy-button-tertiary:active:focus,
+aside[data-testid="now-playing-bar"] button.e-101040-legacy-button-tertiary:hover,
+aside[data-testid="now-playing-bar"] button.e-101040-legacy-button-tertiary:focus,
+aside[data-testid="now-playing-bar"] button.e-101040-legacy-button-tertiary:active:focus {
     color: var(--accent-alternative);
 }
 
@@ -166,7 +172,8 @@ input:checked~.x-toggle-indicatorWrapper {
     background-color: var(--accent) !important;
 }
 
-div.search-searchCategory-carouselButton svg.e-10180-icon {
+div.search-searchCategory-carouselButton svg.e-10180-icon,
+div.YourLibraryX div > svg.e-101040-icon {
     --text-base: #000;
 }
 
