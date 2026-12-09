@@ -49,6 +49,7 @@
     --background-elevated-base: var(--background-elevated) !important;
     --background-elevated-highlight: #161618 !important;
     --background-highlight: var(--background-elevated-highlight) !important;
+    --text-positive: var(--accent) !important;
 }
 
 div[data-testid="progress-bar"] {

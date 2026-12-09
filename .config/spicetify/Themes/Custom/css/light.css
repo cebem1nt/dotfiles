@@ -54,6 +54,7 @@
     --background-highlight: #979db85b !important;
     --encore-icon-fill: var(--text-base);
     --background-elevated-base: var(--background-elevated) !important;
+    --text-positive: var(--accent) !important;
 }
 
 @layer fonts {
