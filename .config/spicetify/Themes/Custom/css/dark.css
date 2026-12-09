@@ -23,6 +23,14 @@
     }
 }
 
+@layer encore {
+    :root {
+        --encore-body-font-stack: "CaskaydiaCove Nerd Font Propo", sans-serif !important;
+        --encore-variable-font-stack: "CaskaydiaCove Nerd Font Propo", sans-serif !important;
+        --encore-title-font-stack: "CaskaydiaCove Nerd Font Propo", sans-serif !important;
+    }
+}
+
 .encore-dark-theme .encore-bright-accent-set {
     --background-base: var(--accent) !important;
     --background-press: var(--accent) !important;
@@ -94,13 +102,15 @@ div.main-globalNav-historyButtonsWrapper div.spicetify-topbar-button {
     margin-inline-end: 0;
 }
 
-/* Hide scrollbar in the library */
-.YourLibraryX .os-scrollbar {
+/* Hide scrollbar in the library, fullscreen layout */
+.YourLibraryX .os-scrollbar,
+.xT1RZwPYcz7B6Ce7d5_5 .os-scrollbar.os-scrollbar-auto-hide {
     display: none;
 }
 
 /* Library search bar max width */
-.YourLibraryX input.x-filterBox-filterInput {
+.YourLibraryX input.x-filterBox-filterInput,
+.YourLibraryX input.i8nXoByFAlBVnQwc9hkz[role="searchbox"] {
     width: 100% !important;
 }
 
@@ -128,24 +138,24 @@ img.view-homeShortcutsGrid-equaliserImage {
 }
 
 /* Colors for additional control elements (lyrics, queue)  */
-div.main-nowPlayingBar-extraControls button.e-10860-legacy-button-tertiary[aria-pressed="true"],
-aside[data-testid="now-playing-bar"] button.e-101040-legacy-button-tertiary[aria-pressed="true"] {
+aside[data-testid="now-playing-bar"] button[data-testid][aria-pressed="true"],
+aside[data-testid="now-playing-bar"] button[aria-describedby="connect-message-nudge"] {
     color: var(--accent);
 }
 
 /* Dot after additional controls */
-div.main-nowPlayingBar-extraControls button.e-10860-legacy-button-tertiary[aria-pressed="true"]::after,
-aside[data-testid="now-playing-bar"] button.e-101040-legacy-button-tertiary[aria-pressed="true"]::after {
+aside[data-testid="now-playing-bar"] button[data-testid]::after,
+aside[data-testid="now-playing-bar"] button[aria-describedby="connect-message-nudge"]::after  {
     background-color: var(--accent);
 }
 
 /* Focus, active and hover colors for control buttons */
-div.main-nowPlayingBar-extraControls button.e-10860-legacy-button-tertiary:hover,
-div.main-nowPlayingBar-extraControls button.e-10860-legacy-button-tertiary:focus,
-div.main-nowPlayingBar-extraControls button.e-10860-legacy-button-tertiary:active:focus,
-aside[data-testid="now-playing-bar"] button.e-101040-legacy-button-tertiary:hover,
-aside[data-testid="now-playing-bar"] button.e-101040-legacy-button-tertiary:focus,
-aside[data-testid="now-playing-bar"] button.e-101040-legacy-button-tertiary:active:focus {
+aside[data-testid="now-playing-bar"] button[data-testid]:hover,
+aside[data-testid="now-playing-bar"] button[data-testid]:focus,
+aside[data-testid="now-playing-bar"] button[data-testid]:active:focus,
+aside[data-testid="now-playing-bar"] button[aria-describedby="connect-message-nudge"]:hover,
+aside[data-testid="now-playing-bar"] button[aria-describedby="connect-message-nudge"]:focus,
+aside[data-testid="now-playing-bar"] button[aria-describedby="connect-message-nudge"]:active:focus {
     color: var(--accent-alternative);
 }
 

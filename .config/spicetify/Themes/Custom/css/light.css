@@ -64,6 +64,14 @@
     }
 }
 
+@layer encore {
+    :root {
+        --encore-body-font-stack: "CaskaydiaCove Nerd Font Propo", sans-serif !important;
+        --encore-variable-font-stack: "CaskaydiaCove Nerd Font Propo", sans-serif !important;
+        --encore-title-font-stack: "CaskaydiaCove Nerd Font Propo", sans-serif !important;
+    }
+}
+
 .Root__globalNav, 
 .Root__now-playing-bar, 
 .Root__top-container {
@@ -244,8 +252,9 @@ div[data-testid="progress-bar"] {
     margin-inline-end: 0;
 }
 
-/* Hide scrollbar in the library */
-.YourLibraryX .os-scrollbar {
+/* Hide scrollbar in the library, fullscreen layout */
+.YourLibraryX .os-scrollbar,
+.Root.global-nav.centered-layout .os-scrollbar {
     display: none;
 }
 
@@ -264,19 +273,24 @@ img.view-homeShortcutsGrid-equaliserImage {
 }
 
 /* Colors for additional control elements (lyrics, queue)  */
-div.main-nowPlayingBar-extraControls button.main-genericButton-buttonActive {
+aside[data-testid="now-playing-bar"] button[data-testid][aria-pressed="true"],
+aside[data-testid="now-playing-bar"] button[aria-describedby="connect-message-nudge"] {
     color: var(--accent);
 }
 
 /* Dot after additional controls */
-div.main-nowPlayingBar-extraControls button.main-genericButton-buttonActive::after {
+aside[data-testid="now-playing-bar"] button[data-testid]::after,
+aside[data-testid="now-playing-bar"] button[aria-describedby="connect-message-nudge"]::after  {
     background-color: var(--accent);
 }
 
 /* Focus, active and hover colors for control buttons */
-div.main-nowPlayingBar-extraControls button.main-genericButton-buttonActive:hover,
-div.main-nowPlayingBar-extraControls button.main-genericButton-buttonActive:focus,
-div.main-nowPlayingBar-extraControls button.main-genericButton-buttonActive:active:focus {
+aside[data-testid="now-playing-bar"] button[data-testid]:hover,
+aside[data-testid="now-playing-bar"] button[data-testid]:focus,
+aside[data-testid="now-playing-bar"] button[data-testid]:active:focus,
+aside[data-testid="now-playing-bar"] button[aria-describedby="connect-message-nudge"]:hover,
+aside[data-testid="now-playing-bar"] button[aria-describedby="connect-message-nudge"]:focus,
+aside[data-testid="now-playing-bar"] button[aria-describedby="connect-message-nudge"]:active:focus {
     color: var(--accent-alternative);
 }
 
