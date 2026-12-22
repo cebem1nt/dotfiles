@@ -1,8 +1,20 @@
 #!/bin/bash
 
+FORCE=0
+
+if [ "$1" = "-f" ]; then
+    shift
+    FORCE=1
+fi
+
+if [ "$#" -lt 1 ]; then
+    echo "At least one argument should be given" >&2
+    exit 1
+fi
+
 if ! which powerprofilesctl >/dev/null 2>&1; then
-    echo "You don't have powerprofilesctl."
-    echo "Power profiles are not supported"
+    echo "You don't have powerprofilesctl." >&2
+    echo "Power profiles are not supported" >&2
     exit 1
 fi
 
@@ -15,8 +27,7 @@ PREVIOUS_PROFILE=$(powerprofilesctl get)
 PROFILE_CHANGED=0
 
 if [ "$PREVIOUS_PROFILE" != "performance" ]; then
-    if [ "$(cat /sys/class/power_supply/BAT0/status)" != "Discharging" ] && \
-       [ "$1" != "-f" ]; then
+    if [ "$(cat /sys/class/power_supply/BAT0/status)" != "Discharging" ] || [ $FORCE = 1 ]; then
         powerprofilesctl set performance
         PROFILE_CHANGED=1
     fi
