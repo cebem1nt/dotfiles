@@ -53,3 +53,8 @@ noto-fonts
 noto-fonts-emoji
 ttf-cascadia-code 
 ttf-cascadia-code-nerd
+
+# Python packages for auto_walls
+python-scikit-learn 
+python-pillow
+python-numpy
