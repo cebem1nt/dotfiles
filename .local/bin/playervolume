@@ -12,7 +12,8 @@ if playerctl volume "$ARG"; then
     VOLUME_INT=$(awk -v v="$VOLUME" 'BEGIN { printf "%.0f", v*100 }')
     
     notify-send --app-name="$0" --icon="$ICON" \
-        "Current volume is: $VOLUME_INT%" \
+        "Volume changed" \
+        "Current volume: $VOLUME_INT%" \
         -h "string:x-canonical-private-synchronous:$0"
 fi
 
